@@ -128,11 +128,28 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 }
 
 bool encoder_update_user(uint8_t index, bool clockwise) {
-        if (clockwise) {
-            tap_code(MS_WHLU);
-        } else {
-            tap_code(MS_WHLD);
-        }
+    switch (get_highest_layer(layer_state)) {
+        case _QWERTY:
+            clockwise ? tap_code(MS_WHLD) : tap_code(MS_WHLU);
+            break;
+        case _G_LAYER:
+            clockwise ? tap_code(MS_WHLD) : tap_code(MS_WHLU);
+            break;
+        case _NAV:
+            clockwise ? tap_code(KC_KB_VOLUME_UP) : tap_code(KC_KB_VOLUME_DOWN);
+            break;
+        case _SYM:
+            clockwise ? tap_code(MS_WHLD) : tap_code(MS_WHLU);
+            break;
+        case _FUNCTION:
+            clockwise ? tap_code(MS_WHLD) : tap_code(MS_WHLU);
+            break;
+        case _ADJUST:
+            clockwise ? tap_code(KC_BRIGHTNESS_UP) : tap_code(KC_BRIGHTNESS_DOWN);
+            break;
+
+    }
+
     return false;
 }
 
