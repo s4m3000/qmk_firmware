@@ -5,8 +5,8 @@
 #pragma once
 
 // Analog Stick defines (https://docs.qmk.fm/features/pointing_device#analog-joystick)
-#define ANALOG_JOYSTICK_X_AXIS_PIN GP28
-#define ANALOG_JOYSTICK_Y_AXIS_PIN GP27
+#define ANALOG_JOYSTICK_X_AXIS_PIN GP23
+#define ANALOG_JOYSTICK_Y_AXIS_PIN GP20
 #define ANALOG_JOYSTICK_AUTO_AXIS
 #define POINTING_DEVICE_INVERT_X
 #define POINTING_DEVICE_INVERT_Y
@@ -17,5 +17,5 @@
 #define TAPPING_TERM_PER_KEY
 
 #define I2C_DRIVER I2CD0
-#define I2C1_SDA_PIN GP0
-#define I2C1_SCL_PIN GP1
+#define I2C1_SDA_PIN GP2
+#define I2C1_SCL_PIN GP3
