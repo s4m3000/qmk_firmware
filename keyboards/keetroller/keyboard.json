@@ -8,11 +8,17 @@
         "bootmagic": true,
         "extrakey": true,
         "mousekey": true,
-        "nkro": true//,
+        "nkro": true,
+        "encoder": true
         //"oled": true
     },
     "bootmagic": {
         "matrix": [0, 0]
+    },
+    "encoder": {
+        "rotary": [
+            {"pin_a": "GP14", "pin_b": "GP15", "resolution": 2}
+        ]
     },
     "matrix_pins": {
         "cols": [
