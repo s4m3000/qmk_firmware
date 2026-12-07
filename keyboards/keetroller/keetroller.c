@@ -9,6 +9,7 @@ bool         game_mode             = false;
 bool         slow_movement_enabled = true;
 g_mode_state curr_g_mode           = _NORMAL;
 
+/*
 #ifdef OLED_ENABLE
 static void render_logo(void) {
     // clang-format off
@@ -46,7 +47,7 @@ bool oled_task_kb(void) {
     return false;
 }
 #endif
-
+*/
 report_mouse_t pointing_device_task_kb(report_mouse_t mouse_report) {
     move_player_character(mouse_report, curr_g_mode != _NORMAL);
 

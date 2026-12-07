@@ -50,7 +50,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      ADJ_TAB , KC_Q ,  KC_W   ,  KC_E  ,   KC_R ,   KC_T ,       KC_Y  ,   KC_U  ,  KC_I ,   KC_O ,  KC_P  ,  KC_BSPC,
      CAPS_CTL, KC_A ,  KC_S   ,  KC_D  ,   KC_F ,   KC_G ,       KC_H  ,   KC_J  ,  KC_K ,   KC_L ,  KC_SCLN, CTL_QUOT,
      KC_LSFT , KC_Z ,  KC_X   ,  KC_C  ,   KC_V ,   KC_B ,       KC_N  ,   KC_M  ,  KC_COMM, KC_DOT, KC_SLSH, KC_RSFT,
-     XXXXXXX , XXXXXXX,XXXXXXX,  KC_LGUI,  KC_LALT, NAV_SPC,     GM_TOGGLE,KC_MPLY, KC_ENT, SYM_SPC, KC_RALT, KC_RGUI
+     XXXXXXX , XXXXXXX,XXXXXXX,  KC_LGUI,  KC_LALT, NAV_SPC,     KC_MPLY,GM_TOGGLE, KC_ENT, SYM_SPC, KC_RALT, KC_RGUI
     ),
 
    // Game Mode: no qmk magic
@@ -59,7 +59,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      KC_TAB  , KC_Q ,  KC_W   ,  KC_E  ,   KC_R ,   KC_T ,       KC_Y  ,   KC_U  ,  KC_I ,   KC_O ,  KC_P  ,  KC_BSPC,
      KC_LCTL , KC_A ,  KC_S   ,  KC_D  ,   KC_F ,   KC_G ,       KC_H  ,   KC_J  ,  KC_K ,   KC_L ,  KC_SCLN, KC_QUOT,
      KC_LSFT , KC_Z ,  KC_X   ,  KC_C  ,   KC_V ,   KC_B ,       KC_N  ,   KC_M  ,  KC_COMM, KC_DOT, KC_SLSH, KC_RSFT,
-     XXXXXXX , XXXXXXX,XXXXXXX,  KC_LGUI,  KC_LALT, KC_SPC,     GM_TOGGLE, KC_MPLY, KC_ENT,  KC_SPC, KC_RALT, KC_RGUI
+     XXXXXXX , XXXXXXX,XXXXXXX,  KC_LGUI,  KC_LALT, KC_SPC,      KC_MPLY,GM_TOGGLE, KC_ENT,  KC_SPC, KC_RALT, KC_RGUI
     ),
 
     //Nav Layer: Media, navigation
@@ -153,3 +153,22 @@ bool encoder_update_user(uint8_t index, bool clockwise) {
     return false;
 }
 
+oled_rotation_t oled_init_user(oled_rotation_t rotation) {
+    return OLED_ROTATION_0;
+}
+
+bool oled_task_user(void) {
+    oled_write_P(PSTR("Layer: "), false);
+    switch (get_highest_layer(layer_state)) {
+        case _G_LAYER:
+            oled_write_P(PSTR("G_MODE\n"), false);
+            break;
+        default:
+            oled_write_P(PSTR("STANDARD\n"), false);
+            break;
+    }
+
+     oled_invert(true);
+
+    return false;
+}
