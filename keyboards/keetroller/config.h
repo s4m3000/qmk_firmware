@@ -5,8 +5,8 @@
 #pragma once
 
 // Analog Stick defines (https://docs.qmk.fm/features/pointing_device#analog-joystick)
-#define ANALOG_JOYSTICK_X_AXIS_PIN GP23
-#define ANALOG_JOYSTICK_Y_AXIS_PIN GP20
+#define ANALOG_JOYSTICK_X_AXIS_PIN GP28
+#define ANALOG_JOYSTICK_Y_AXIS_PIN GP29
 #define ANALOG_JOYSTICK_AUTO_AXIS
 #define POINTING_DEVICE_INVERT_X
 #define POINTING_DEVICE_INVERT_Y
@@ -26,3 +26,6 @@
 #define OLED_MAX_COLUMNS 128
 #define OLED_MAX_ROWS 32
 #define OLED_TIMEOUT 30000
+
+#define WS2812_DI_PIN GP25
+#define RGBLIGHT_LED_COUNT 2

@@ -159,9 +159,14 @@ oled_rotation_t oled_init_user(oled_rotation_t rotation) {
 
 bool oled_task_user(void) {
     oled_write_P(PSTR("Layer: "), false);
-    switch (get_highest_layer(layer_state)) {
+    switch (get_highest_layer(default_layer_state)) {
         case _G_LAYER:
-            oled_write_P(PSTR("G_MODE\n"), false);
+            oled_write_P(PSTR("G_MODE "), false);
+            if (curr_g_mode == _G_MODE_1)
+                oled_write_P(PSTR("1\n"), false);
+            else if (curr_g_mode == _G_MODE_2)
+                oled_write_P(PSTR("2\n"), false);
+             
             break;
         default:
             oled_write_P(PSTR("STANDARD\n"), false);

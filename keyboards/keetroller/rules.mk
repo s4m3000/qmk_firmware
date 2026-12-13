@@ -14,4 +14,8 @@ OLED_DRIVER = ssd1306
 #OPT_DEFS += -DHAL_USE_I2C=TRUE
 #OLED_TRANSPORT = i2c
 I2C_DRIVER = vendor
+
+RGBLIGHT_ENABLE = yes
+WS2812_DRIVER = vendor
+
 # clang-format on

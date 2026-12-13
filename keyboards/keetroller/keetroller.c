@@ -48,6 +48,7 @@ bool oled_task_kb(void) {
 }
 #endif
 */
+
 report_mouse_t pointing_device_task_kb(report_mouse_t mouse_report) {
     move_player_character(mouse_report, curr_g_mode != _NORMAL);
 

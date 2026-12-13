@@ -22,7 +22,7 @@
     },
     "matrix_pins": {
         "cols": [
-            "GP11", "GP29", "GP28", "GP27", "GP26", "GP22", "GP6", "GP5", "GP4", "GP1", "GP0", "GP10"
+            "GP11", "GP20", "GP23", "GP27", "GP26", "GP22", "GP6", "GP5", "GP4", "GP1", "GP0", "GP10"
         ],
         "rows": [
             "GP7", "GP8", "GP9", "GP12", "GP13"
