@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "mouse_2_movement.h"
+#include "bitmaps.h"
 
 // Aliases for readability
 #define QWERTY DF(_QWERTY)
@@ -111,6 +112,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
         case GM_TOGGLE:
+            if (!record->event.pressed )
+                break;
+            
             if (curr_g_mode == _G_MODE_2) {
                 curr_g_mode = _NORMAL;
                 set_single_default_layer(_QWERTY);
@@ -153,27 +157,28 @@ bool encoder_update_user(uint8_t index, bool clockwise) {
     return false;
 }
 
+#ifdef OLED_ENABLE
+
 oled_rotation_t oled_init_user(oled_rotation_t rotation) {
     return OLED_ROTATION_0;
 }
 
 bool oled_task_user(void) {
-    oled_write_P(PSTR("Layer: "), false);
+    const bool caps = host_keyboard_led_state().caps_lock;
+
     switch (get_highest_layer(default_layer_state)) {
         case _G_LAYER:
-            oled_write_P(PSTR("G_MODE "), false);
             if (curr_g_mode == _G_MODE_1)
-                oled_write_P(PSTR("1\n"), false);
+                caps ? oled_write_raw_P(g_mode_1_caps_bm, sizeof(g_mode_1_caps_bm)) : oled_write_raw_P(g_mode_1_bm, sizeof(g_mode_1_bm));
             else if (curr_g_mode == _G_MODE_2)
-                oled_write_P(PSTR("2\n"), false);
-             
+                caps ? oled_write_raw_P(g_mode_2_caps_bm, sizeof(g_mode_2_caps_bm)) : oled_write_raw_P(g_mode_2_bm, sizeof(g_mode_2_bm));
             break;
         default:
-            oled_write_P(PSTR("STANDARD\n"), false);
+            caps ? oled_write_raw_P(n_mode_caps_bm, sizeof(n_mode_caps_bm)) : oled_write_raw_P(n_mode_bm, sizeof(n_mode_bm));
             break;
     }
 
-     oled_invert(true);
-
     return false;
 }
+
+#endif
