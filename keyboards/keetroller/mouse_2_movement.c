@@ -193,7 +193,7 @@ static enum movement_speed_t calculate_movement_speed(const int axis_value) {
     int axis = abs(axis_value);
 
     if (axis < min_threshold) return NO_MVT;
-    if (!slow_movement_enabled) return FAST;
+    if (curr_g_mode == _G_MODE_2) return FAST;
 
     if (axis < min_threshold + range) {
         return SLOW;
@@ -350,12 +350,12 @@ static void move_on_axis(struct movement_t *const movement, const bool ignore_sl
 /**
  * @brief Translate the axis values of the `mouse_report` to character movement keycodes.
  * @param mouse_report The mouse report which will be translated to the player movement.
- * @param game_mode Indicate if game mode is active (`true`) or inactive (`false`).
+ * @param game_mode Indicate which keyboard mode is active.
  **/
-void move_player_character(const report_mouse_t mouse_report, const bool game_mode) {
+void move_player_character(const report_mouse_t mouse_report, const g_mode_state game_mode) {
     static struct xy_movement_t old_xy_movement = {};
 
-    if (!game_mode) {
+    if (game_mode == _NORMAL) {
         if (old_xy_movement.movement_axis[X_AXIS].registered_kc != NO_MVT_KC || old_xy_movement.movement_axis[Y_AXIS].registered_kc != NO_MVT_KC) {
             unregister_all_movement_kc(&old_xy_movement);
         }
